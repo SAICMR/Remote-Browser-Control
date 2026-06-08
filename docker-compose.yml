@@ -1,0 +1,24 @@
+version: '3.8'
+
+# This compose file is OPTIONAL — it's just for reference.
+# The backend spins up the browser container programmatically via the Docker SDK.
+# Run the project with the setup instructions in README.md instead.
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3001:3001"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - NODE_ENV=development
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    environment:
+      - REACT_APP_API_URL=http://localhost:3001
